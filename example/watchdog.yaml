@@ -1,0 +1,28 @@
+# watchdog 示例配置
+# 用法: watchdog -c example/watchdog.yaml
+
+shell: /bin/sh
+timeout: 30s
+
+log_file: /var/log/watchdog.log
+log_level: info
+
+rules:
+  # 进程不存在则启动
+  - name: my-app
+    check: "! pgrep -f '/usr/local/bin/my-app' >/dev/null"
+    action: "/usr/local/bin/my-app -c /etc/my-app.conf"
+
+  # 多行 check / action；本规则单独加长超时
+  - name: worker
+    check: |
+      pgrep -f 'worker' >/dev/null && exit 1
+      exit 0
+    action: |
+      cd /opt/worker && ./start.sh
+    timeout: 60s
+
+  # 用 systemctl 拉起服务
+  - name: redis
+    check: "! pgrep -x redis-server >/dev/null"
+    action: "systemctl start redis"
