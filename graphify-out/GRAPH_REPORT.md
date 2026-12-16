@@ -1,12 +1,12 @@
-# Graph Report - watchdog  (2026-12-15)
+# Graph Report - watchdog  (2026-12-16)
 
 ## Corpus Check
-- 6 files · ~1,861 words
+- 6 files · ~1,999 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 36 nodes · 53 edges · 5 communities detected
-- Extraction: 75% EXTRACTED · 25% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.8)
+- 37 nodes · 55 edges · 5 communities detected
+- Extraction: 75% EXTRACTED · 25% INFERRED · 0% AMBIGUOUS · INFERRED: 14 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -17,7 +17,7 @@
 - [[_COMMUNITY_Community 4|Community 4]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `Run()` - 9 edges
+1. `Run()` - 10 edges
 2. `Load()` - 7 edges
 3. `run()` - 6 edges
 4. `executeRule()` - 5 edges
@@ -35,10 +35,10 @@
   main.go → internal/runner/runner.go
 - `run()` --calls--> `Setup()`  [INFERRED]
   main.go → internal/logger/logger.go
-- `TestLoadExample()` --calls--> `Load()`  [INFERRED]
-  internal/config/config_test.go → internal/config/config.go
-- `TestLoadDefaultsAndValidation()` --calls--> `Load()`  [INFERRED]
-  internal/config/config_test.go → internal/config/config.go
+- `Load()` --calls--> `TestLoadExample()`  [INFERRED]
+  internal/config/config.go → internal/config/config_test.go
+- `Load()` --calls--> `TestLoadDefaultsAndValidation()`  [INFERRED]
+  internal/config/config.go → internal/config/config_test.go
 
 ## Communities
 
@@ -52,11 +52,11 @@ Nodes (6): Config, File, parseTimeout(), ResolvedRule, Rule, validLogLevel()
 
 ### Community 2 - "Community 2"
 Cohesion: 0.43
-Nodes (6): executeRule(), isExitError(), outcome, Result, runShell(), trimOut()
+Nodes (7): Run(), TestRunActionFailureCounted(), TestRunCheckFailSkipsAction(), TestRunCheckPassThenAction(), TestRunContinuesAfterFailure(), TestRunPgrepFDoesNotMatchSelf(), TestRunTimeout()
 
 ### Community 3 - "Community 3"
-Cohesion: 0.48
-Nodes (6): Run(), TestRunActionFailureCounted(), TestRunCheckFailSkipsAction(), TestRunCheckPassThenAction(), TestRunContinuesAfterFailure(), TestRunTimeout()
+Cohesion: 0.43
+Nodes (6): executeRule(), isExitError(), outcome, Result, runShell(), trimOut()
 
 ### Community 4 - "Community 4"
 Cohesion: 0.53
@@ -69,14 +69,14 @@ Nodes (5): Load(), TestLoadDefaultsAndValidation(), TestLoadExample(), TestLoadR
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `run()` connect `Community 0` to `Community 3`, `Community 4`?**
-  _High betweenness centrality (0.678) - this node is a cross-community bridge._
-- **Why does `Run()` connect `Community 3` to `Community 0`, `Community 2`?**
-  _High betweenness centrality (0.560) - this node is a cross-community bridge._
+- **Why does `run()` connect `Community 0` to `Community 2`, `Community 4`?**
+  _High betweenness centrality (0.674) - this node is a cross-community bridge._
+- **Why does `Run()` connect `Community 2` to `Community 0`, `Community 3`?**
+  _High betweenness centrality (0.579) - this node is a cross-community bridge._
 - **Why does `Load()` connect `Community 4` to `Community 0`, `Community 1`?**
-  _High betweenness centrality (0.555) - this node is a cross-community bridge._
-- **Are the 6 inferred relationships involving `Run()` (e.g. with `run()` and `TestRunCheckPassThenAction()`) actually correct?**
-  _`Run()` has 6 INFERRED edges - model-reasoned connections that need verification._
+  _High betweenness centrality (0.544) - this node is a cross-community bridge._
+- **Are the 7 inferred relationships involving `Run()` (e.g. with `run()` and `TestRunCheckPassThenAction()`) actually correct?**
+  _`Run()` has 7 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 5 inferred relationships involving `Load()` (e.g. with `run()` and `TestLoadExample()`) actually correct?**
   _`Load()` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 4 inferred relationships involving `run()` (e.g. with `Load()` and `Setup()`) actually correct?**
