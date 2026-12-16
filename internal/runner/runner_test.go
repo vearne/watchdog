@@ -1,6 +1,8 @@
 package runner
 
 import (
+	"os"
+	"os/exec"
 	"testing"
 	"time"
 
@@ -83,6 +85,32 @@ func TestRunContinuesAfterFailure(t *testing.T) {
 	res := Run(cfg)
 	if res.Total != 2 || res.Ran != 2 || res.Failed != 1 {
 		t.Fatalf("result=%+v", res)
+	}
+}
+
+// pgrep -f 不应匹配到执行脚本的 shell 自己。
+func TestRunPgrepFDoesNotMatchSelf(t *testing.T) {
+	if _, err := exec.LookPath("pgrep"); err != nil {
+		t.Skip("pgrep not available")
+	}
+	marker := t.TempDir() + "/started"
+	cfg := &config.Config{
+		Shell: "/bin/sh",
+		Rules: []config.ResolvedRule{
+			{
+				Name:    "pgrep-self",
+				Check:   "! pgrep -f watchdog_no_such_process_xyz >/dev/null",
+				Action:  "touch " + marker,
+				Timeout: 5 * time.Second,
+			},
+		},
+	}
+	res := Run(cfg)
+	if res.Ran != 1 || res.Skipped != 0 || res.Failed != 0 {
+		t.Fatalf("result=%+v", res)
+	}
+	if _, err := os.Stat(marker); err != nil {
+		t.Fatalf("action did not run: %v", err)
 	}
 }
 

@@ -84,7 +84,11 @@ func runShell(shell, script string, timeout time.Duration) (int, string, error) 
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, shell, "-c", script)
+	// 通过 stdin 传入脚本（sh -s），而不是 sh -c <script>。
+	// 这样 shell 进程自身的命令行不包含脚本内容，
+	// 避免 `pgrep -f xxx` 误匹配到执行检查的 shell 自己。
+	cmd := exec.CommandContext(ctx, shell, "-s")
+	cmd.Stdin = strings.NewReader(script)
 	var buf bytes.Buffer
 	cmd.Stdout = &buf
 	cmd.Stderr = &buf
