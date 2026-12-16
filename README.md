@@ -73,6 +73,32 @@ rules:
 ! pgrep -f 'my-app' >/dev/null
 ```
 
+## 安装
+
+```bash
+go install github.com/vearne/watchdog@latest
+# 或本地构建
+make build
+# 等价于: go build -ldflags "-s -w" -o watchdog .
+```
+
+打 tag 后 GitHub Actions 会自动发布多平台二进制（`v*`）：
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+## 使用
+
+```bash
+watchdog -c /etc/watchdog.yaml
+# 或
+watchdog -c example/watchdog.yaml
+```
+
+进程退出码：配置/日志初始化失败，或任一条规则的 check 异常 / action 失败时为 `1`；参数错误为 `2`；全部成功（含跳过）为 `0`。
+
 ## crontab 示例
 
 ```cron
